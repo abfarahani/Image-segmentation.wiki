@@ -33,6 +33,10 @@ download all data):
 
  ```
 $ mkdir ~/cilia
+```
+
+```
+$ mkdir ~/cilia
 $ mkdir ~/cilia/SetOne
 $ python FormatImageData.py -s ~/cilia/SetOne -g gs://uga-dsp/project2 -o ~/cilia/OpticalFlowData
 ```
