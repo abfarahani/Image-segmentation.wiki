@@ -41,7 +41,7 @@ OpticalFlowData
  Once you have a source directory, with files and subdirectories conforming to Quinnformat expectations, you could generate another source directory having format that will conform with the CNN expectations using the utility program BuildTiramisuData.py.
 Tiramisu CNN expects something different because, being a Neural Network, you want to ensure the model does not overfit target training data by defining a validation set (the following image illustrates structural expectations):
  <p align="center">
-[[https://github.com/dsp-uga/team-linden-p2/blob/develop/img/tiramisuDataOrg.png
+[[img/quinnDataOrg.png
 alt=octocat]]
 </p>
  Execution of the BuildTiramisuData.py will take the Quinn format data and generate data
