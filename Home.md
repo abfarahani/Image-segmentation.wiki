@@ -24,9 +24,7 @@ function.
  Being our course's second project assignment, it carries expectations regarding data we should expect and data we should generate. In this section, we discuss the intrinsic data structure and format of our software, and how the two methods both expect different
 setup. We also built scripts that will allow you to get the data we used for the project along with another script (FormatImageData.py) that could translate the structure expected by Optical Flow into the structure expected by Tiramisu CNN.
  Dr. Shannon Quinn provides us with a data directory consisting of the following:
- <p align="center">
-[[https://github.com/dsp-uga/team-linden-p2/blob/develop/img/quinnDataOrg.png
-alt=octocat]]
+ <p align="center">[[https://github.com/abfarahani/Image-segmentation/blob/master/img/quinnDataOrg.png alt=octocat]]
 </p>
  Our Optical Flow software expects users will give it a reference to a data directory that holds the files and subdirectories like the one above. If this is your first time working with our software, we would advise downloading a copy of the data we used to evaluate this model by executing the following command (bear in mind this process takes some time to full
 download all data):
