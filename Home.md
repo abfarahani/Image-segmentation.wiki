@@ -1,5 +1,6 @@
 # team-linden-p2 - Project 2 CSCI-8360 : Cilia Segmentation
 ## Team-linden
+
  ## Member (Ordered by the last name alphabetically)
 * Abolfazl Farahani (a.farahani@uga.edu)
 * Jonathan Myers (submyers@uga.edu)
