@@ -56,84 +56,39 @@ $python BuildTiramisuData -r ~/cilia/SetOne -v 40 -s 1 -o ~/cilia/tiramisuData
 
 This approach focuses on deriving the motion of objects between adjacent frames in a video.
 Start by viewing a pixel at two points in time (i.e. on two frames) and formalize the pixels change with an equation <img src="https://latex.codecogs.com/svg.latex?I">that compensates for the motion over time:
-
  <p align="center">
 <img src="https://latex.codecogs.com/svg.latex?I(x,y,t)=I(x+\partial%20x,y+\partial%20y,t\partial%20t)">
 </p>
-
- where <img src="https://latex.codecogs.com/svg.latex?\partial%20x,%20\partial%20y
-%20\text{and}%20\partial%20t"> signify the changes to <img src="https:/
-latex.codecogs.com/svg.latex?x"> and <img src="https://latex.codecogs.com/svg.latex?y">
-over the time range <img src="https://latex.codecogs.com/svg.latex?t">. We approximate
-the equation above using a basic Taylor series of derivities over the two pixel dimensions
-relative to time:
-
+ where <img src="https://latex.codecogs.com/svg.latex?\partial%20x,%20\partial%20y%20\text{and}%20\partial%20t"> signify the changes to <img src="https:/latex.codecogs.com/svg.latex?x"> and <img src="https://latex.codecogs.com/svg.latex?y">
+over the time range <img src="https://latex.codecogs.com/svg.latex?t">. We approximate the equation above using a basic Taylor series of derivities over the two pixel dimensions relative to time:
 <p align="center">
 <img src="https://latex.codecogs.com/svg.latex?f_x%20u+f_y%20v+f_t%20=0">
 </p>
-
  where
-
  <p align="center">
-<img src="https://latex.codecogs.com/svg.latex?f_x%20=\frac{\partial%20f}{\partial%20x}
-%20f_y%20=\frac{\partial%20f}{\partial%20y}">
+<img src="https://latex.codecogs.com/svg.latex?f_x%20=\frac{\partial%20f}{\partial%20x}%20f_y%20=\frac{\partial%20f}{\partial%20y}">
 </p>
-
  <p align="center">
 <img src="https://latex.codecogs.com/svg.latex?u=\frac{dx}{dt},%20v%20=\frac{dy}{dt}">
 </p>
-
  At this point, the Lucas-Kanade method [5] (a form of regression) equations serve as a basis
-for calculating the <img src="https://latex.codecogs.com/svg.latex?u"> and <img
-src="https://latex.codecogs.com/svg.latex?v"> values
+for calculating the <img src="https://latex.codecogs.com/svg.latex?u"> and <img src="https://latex.codecogs.com/svg.latex?v"> values
  <p align="center">
-<img src="https://latex.codecogs.com/svg.latex?\begin{bmatrix}u\\v\end{bmatrix
-=\begin{bmatrix}\sum_i%20f_{x_i}^{2}&\sum_i%20f_{x_i}f_{y_i}\\\sum_i%20f_{x_i}f_{y_i
-&\sum_i%20f_{y_i}^2\end{bmatrix}^{\!\!-1}\begin{bmatrix}-\sum_i%20f_{x_i}f_{t_i}\\
-\sum_i%20f_{y_i}f_{t_i}\end{bmatrix}">
+<img src="https://latex.codecogs.com/svg.latex?\begin{bmatrix}u\\v\end{bmatrix=\begin{bmatrix}\sum_i%20f_{x_i}^{2}&\sum_i%20f_{x_i}f_{y_i}\\\sum_i%20f_{x_i}f_{y_i&\sum_i%20f_{y_i}^2\end{bmatrix}^{\!\!-1}\begin{bmatrix}-\sum_i%20f_{x_i}f_{t_i}\\\sum_i%20f_{y_i}f_{t_i}\end{bmatrix}">
 </p>
- Gunnar Farneback [1] expanded the Lucas-Kanade method by limiting the score to a series
-of two frame values to derive a two dimensional array with optical values for u and v. We
-looked to the OpenCV enactment of this technique using the [calcOpticalFlowFarneback](
-https://docs.opencv.org/3.4/dc/d6b
-group__video__track.html#ga5d10ebbd59fe09c5f650289ec0ece5af) function. Visit the
-website [OpenCV Optical Flow]( https://opencv-python-tutroals.readthedocs.io/en/latest
-py_tutorials/py_video/py_lucas_kanade/py_lucas_kanade.html) website for further details
-and examples of use.
- The Optical Flow software RunOpticalFlow.py builds a threshold by iterating over a range of
-possible threshold values, evaluate each one, and finally, return the threshold the yielded
-the best results. Evaluation of the threshold involves simply categorizing the values
-predicted by the Farneback equation for each pixel. Together, the process looks at the
-vectors correlated with each pixel and determines overall which cutoff value best reflects
-the mask predictions. 
+ Gunnar Farneback [1] expanded the Lucas-Kanade method by limiting the score to a series of two frame values to derive a two dimensional array with optical values for u and v. We looked to the OpenCV enactment of this technique using the [calcOpticalFlowFarneback](https://docs.opencv.org/3.4/dc/d6b
+group__video__track.html#ga5d10ebbd59fe09c5f650289ec0ece5af) function. Visit the website [OpenCV Optical Flow]( https://opencv-python-tutroals.readthedocs.io/en/latestpy_tutorials/py_video/py_lucas_kanade/py_lucas_kanade.html) website for further details and examples of use.
+ The Optical Flow software RunOpticalFlow.py builds a threshold by iterating over a range of possible threshold values, evaluate each one, and finally, return the threshold the yielded the best results. Evaluation of the threshold involves simply categorizing the values predicted by the Farneback equation for each pixel. Together, the process looks at the vectors correlated with each pixel and determines overall which cutoff value best reflects the mask predictions. 
 ### Convolutional Neural Network (Tiramisu)
- In many respects, data science serves as the successful field for rapid algorithmic advances
-due to the intrinsic diversity in approximation problems. To put things another way, the
-many data analysis problems carry different expectations regarding accuracy, flexibility, and
-scalability, meaning the number of cases for conditional optimization expands distinct
-problems exponentially. One, of many, such adaptions from the University of Montreal [3] is
-the One Hundred Layers Tiramisu model, an extension of the Densely Connected
-Convolutional Networks (DenseNets) model [2]. 
- Simon Jegou's team introduced an upsampling path to the DenseNets model by selectively
-taking information in the dense blocks that came from many high-resolution input filters to
-produce higher density results during the upward processing. The following image
-illustrates a DenseNet, with two new Transition Up blocks responsible for inverting the
-density changes:
+ In many respects, data science serves as the successful field for rapid algorithmic advances due to the intrinsic diversity in approximation problems. To put things another way, the many data analysis problems carry different expectations regarding accuracy, flexibility, and scalability, meaning the number of cases for conditional optimization expands distinct problems exponentially. One, of many, such adaptions from the University of Montreal [3] is the One Hundred Layers Tiramisu model, an extension of the Densely Connected Convolutional Networks (DenseNets) model [2]. 
+ Simon Jegou's team introduced an upsampling path to the DenseNets model by selectively taking information in the dense blocks that came from many high-resolution input filters to produce higher density results during the upward processing. The following image illustrates a DenseNet, with two new Transition Up blocks responsible for inverting the density changes:
  <p align="center">
-[[https://github.com/dsp-uga/team-linden-p2/blob/develop/img/TiramisuFlow.PNG
-alt=octocat]]
+[[https://github.com/dsp-uga/team-linden-p2/blob/develop/img/TiramisuFlow.PNG|alt=octocat]]
 </p>
- Simon Jegou supplies a Github copy of the program, but we found useful Github packages
-from Brendan Fortuner (https://github.com/bfortuner/pytorch_tiramisu), Zujun Deng
-(https://github.com/ZijunDeng/pytorch-semantic-segmentation), and Maulik Shah (https:/
-github.com/whusym/Cilia-segmentation-pytorch-tiramisu). 
- In many respects, we followed a number of the standards that worked well in other studies,
-but out real success came through modifying the images using many different techniques,
-such as Clahe, Bilateral Filter, Gaussian Blur, and Video Stabilizing. As an illustration, the following image shows the performance of the Tiramisu CNN on training and validation
-data without image modification:
+ Simon Jegou supplies a Github copy of the program, but we found useful Github packages from Brendan Fortuner (https://github.com/bfortuner/pytorch_tiramisu), Zujun Deng (https://github.com/ZijunDeng/pytorch-semantic-segmentation), and Maulik Shah (https://github.com/whusym/Cilia-segmentation-pytorch-tiramisu). 
+ In many respects, we followed a number of the standards that worked well in other studies, but our real success came through modifying the images using many different techniques, such as Clahe, Bilateral Filter, Gaussian Blur, and Video Stabilizing. As an illustration, the following image shows the performance of the Tiramisu CNN on training and validation data without image modification:
  <p align="center">
-[[https://github.com/dsp-uga/team-linden-p2/blob/develop/img
-accuracy_original_images.png|alt=octocat]]
+[[https://github.com/dsp-uga/team-linden-p2/blob/develop/img/accuracy_original_images.png|alt=octocat]]
 </p>
  The same Tiramisu CNN process produced generally better results when applied to
 processed images:
