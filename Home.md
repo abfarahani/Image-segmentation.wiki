@@ -40,15 +40,18 @@ $ python FormatImageData.py -s ~/cilia/SetOne -g gs://uga-dsp/project2 -o ~/cili
  In general, FormatImageData.py allows you to take image data (from a base directory that matches Quinn format), apply modifications to the images (like Gaussian Blur and Bilateral Filter), and send the new modified images to another base directory. This is a utility function that allows you to experiment with new ideas, see the Utility section below.
  Once you have a source directory, with files and subdirectories conforming to Quinnformat expectations, you could generate another source directory having format that will conform with the CNN expectations using the utility program BuildTiramisuData.py.
 Tiramisu CNN expects something different because, being a Neural Network, you want to ensure the model does not overfit target training data by defining a validation set (the following image illustrates structural expectations):
+
  <p align="center">
-[[img/quinnDataOrg.png
-alt=octocat]]
+[[https://github.com/abfarahani/Image-segmentation/blob/master/img/tiramisuDataOrg.png|alt=octocat]]
 </p>
+
  Execution of the BuildTiramisuData.py will take the Quinn format data and generate data
 ready for use in the Tiramisu CNN with the following command:
+
  ```
 $ python BuildTiramisuData -r ~/cilia/SetOne -v 40 -s 1 -o ~/cilia/tiramisuData
 ```
+
  See more details about what the BuildTiramisuData script does in the Utilities section below. At this point, you have two directories with data conforming to formats expected by Tiramisu CNN and Optical Flow, so you're ready for the next section.
  ## Methods
  ### Optical Flow
