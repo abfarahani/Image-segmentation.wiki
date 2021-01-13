@@ -43,10 +43,8 @@ Tiramisu CNN expects something different because, being a Neural Network, you wa
 [[https://github.com/abfarahani/Image-segmentation/blob/master/img/tiramisuDataOrg.png|alt=octocat]]
 </p>
 
- Execution of the BuildTiramisuData.py will take the Quinn format data and generate data
-ready for use in the Tiramisu CNN with the following command:
-
- ```
+ Execution of the BuildTiramisuData.py will take the Quinn format data and generate data ready for use in the Tiramisu CNN with the following command:
+```
 $python BuildTiramisuData -r ~/cilia/SetOne -v 40 -s 1 -o ~/cilia/tiramisuData
 ```
 
@@ -58,27 +56,34 @@ $python BuildTiramisuData -r ~/cilia/SetOne -v 40 -s 1 -o ~/cilia/tiramisuData
 
 This approach focuses on deriving the motion of objects between adjacent frames in a video.
 Start by viewing a pixel at two points in time (i.e. on two frames) and formalize the pixels change with an equation <img src="https://latex.codecogs.com/svg.latex?I"> that compensates for the motion over time:
+
  <p align="center">
 <img src="https://latex.codecogs.com/svg.latex?I(x,y,t)=I(x+\partial%20x,y+\partial%20y,t
 \partial%20t)">
 </p>
+
  where <img src="https://latex.codecogs.com/svg.latex?\partial%20x,%20\partial%20y
 %20\text{and}%20\partial%20t"> signify the changes to <img src="https:/
 latex.codecogs.com/svg.latex?x"> and <img src="https://latex.codecogs.com/svg.latex?y">
 over the time range <img src="https://latex.codecogs.com/svg.latex?t">. We approximate
 the equation above using a basic Taylor series of derivities over the two pixel dimensions
 relative to time:
+
 <p align="center">
 <img src="https://latex.codecogs.com/svg.latex?f_x%20u+f_y%20v+f_t%20=0">
 </p>
+
  where
+
  <p align="center">
 <img src="https://latex.codecogs.com/svg.latex?f_x%20=\frac{\partial%20f}{\partial%20x}
 %20f_y%20=\frac{\partial%20f}{\partial%20y}">
 </p>
+
  <p align="center">
 <img src="https://latex.codecogs.com/svg.latex?u=\frac{dx}{dt},%20v%20=\frac{dy}{dt}">
 </p>
+
  At this point, the Lucas-Kanade method [5] (a form of regression) equations serve as a basis
 for calculating the <img src="https://latex.codecogs.com/svg.latex?u"> and <img
 src="https://latex.codecogs.com/svg.latex?v"> values
