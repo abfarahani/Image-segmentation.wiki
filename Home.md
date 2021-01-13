@@ -30,11 +30,6 @@ setup. We also built scripts that will allow you to get the data we used for the
 </p>
 
  Our Optical Flow software expects users will give it a reference to a data directory that holds the files and subdirectories like the one above. If this is your first time working with our software, we would advise downloading a copy of the data we used to evaluate this model by executing the following command (bear in mind this process takes some time to full download all data):
-
-```
-$mvn -e -Dprism.order=sw exec:java -Dexec.mainClass="cs1302.gallery.GalleryDriver"
-```
-
 ```
 $mkdir ~/cilia
 $mkdir ~/cilia/SetOne
@@ -52,12 +47,15 @@ Tiramisu CNN expects something different because, being a Neural Network, you wa
 ready for use in the Tiramisu CNN with the following command:
 
  ```
-$ python BuildTiramisuData -r ~/cilia/SetOne -v 40 -s 1 -o ~/cilia/tiramisuData
+$python BuildTiramisuData -r ~/cilia/SetOne -v 40 -s 1 -o ~/cilia/tiramisuData
 ```
 
  See more details about what the BuildTiramisuData script does in the Utilities section below. At this point, you have two directories with data conforming to formats expected by Tiramisu CNN and Optical Flow, so you're ready for the next section.
+
  ## Methods
+
  ### Optical Flow
+
 This approach focuses on deriving the motion of objects between adjacent frames in a video.
 Start by viewing a pixel at two points in time (i.e. on two frames) and formalize the pixels change with an equation <img src="https://latex.codecogs.com/svg.latex?I"> that compensates for the motion over time:
  <p align="center">
