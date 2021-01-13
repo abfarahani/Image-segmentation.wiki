@@ -71,10 +71,9 @@ over the time range <img src="https://latex.codecogs.com/svg.latex?t">. We appro
  <p align="center">
 <img src="https://latex.codecogs.com/svg.latex?u=\frac{dx}{dt},%20v%20=\frac{dy}{dt}">
 </p>
- At this point, the Lucas-Kanade method [5] (a form of regression) equations serve as a basis
-for calculating the <img src="https://latex.codecogs.com/svg.latex?u"> and <img src="https://latex.codecogs.com/svg.latex?v"> values
- <p align="center">
-<img src="https://latex.codecogs.com/svg.latex?\begin{bmatrix}u\\v\end{bmatrix=\begin{bmatrix}\sum_i%20f_{x_i}^{2}&\sum_i%20f_{x_i}f_{y_i}\\\sum_i%20f_{x_i}f_{y_i&\sum_i%20f_{y_i}^2\end{bmatrix}^{\!\!-1}\begin{bmatrix}-\sum_i%20f_{x_i}f_{t_i}\\\sum_i%20f_{y_i}f_{t_i}\end{bmatrix}">
+ At this point, the Lucas-Kanade method [5] (a form of regression) equations serve as a basis for calculating the <img src="https://latex.codecogs.com/svg.latex?u"> and <img src="https://latex.codecogs.com/svg.latex?v"> values
+<p align="center">
+<img src="https://latex.codecogs.com/svg.latex?\begin{bmatrix}u\\v\end{bmatrix}=\begin{bmatrix}\sum_i%20f_{x_i}^{2}&\sum_i%20f_{x_i}f_{y_i}\\\sum_i%20f_{x_i}f_{y_i}&\sum_i%20f_{y_i}^2\end{bmatrix}^{\!\!-1}\begin{bmatrix}-\sum_i%20f_{x_i}f_{t_i}\\-\sum_i%20f_{y_i}f_{t_i}\end{bmatrix}">
 </p>
  Gunnar Farneback [1] expanded the Lucas-Kanade method by limiting the score to a series of two frame values to derive a two dimensional array with optical values for u and v. We looked to the OpenCV enactment of this technique using the [calcOpticalFlowFarneback](https://docs.opencv.org/3.4/dc/d6b
 group__video__track.html#ga5d10ebbd59fe09c5f650289ec0ece5af) function. Visit the website [OpenCV Optical Flow]( https://opencv-python-tutroals.readthedocs.io/en/latestpy_tutorials/py_video/py_lucas_kanade/py_lucas_kanade.html) website for further details and examples of use.
