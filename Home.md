@@ -32,7 +32,9 @@ setup. We also built scripts that will allow you to get the data we used for the
  Our Optical Flow software expects users will give it a reference to a data directory that holds the files and subdirectories like the one above. If this is your first time working with our software, we would advise downloading a copy of the data we used to evaluate this model by executing the following command (bear in mind this process takes some time to full download all data):
 
  ```
+
 $ mkdir ~/cilia
+
 ```
 
 ```
