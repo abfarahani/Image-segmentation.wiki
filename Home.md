@@ -86,7 +86,7 @@ In many respects, data science serves as successful fields for rapid algorithmic
 Simon Jegou's team introduced an upsampling path to the DenseNets model by selectively taking information in the dense blocks that came from many high resolution input filters to produce higher density results during the upward processing. The following image illustrates an DenseNet, with two new Transition Up blocks responsible for inverting the density changes:
 
 <p align="center">
-    [[https://github.com/dsp-uga/team-linden-p2/blob/develop/img/TiramisuFlow.PNG|alt=octocat]]
+    [[https://github.com/abfarahani/Image-segmentation/blob/master/img/TiramisuFlow.PNG|alt=octocat]]
 </p>
 
 Simon Jegou supplies a Github copy of the program, but we found useful Github packages from Brendan Fortuner (https://github.com/bfortuner/pytorch_tiramisu), Zujun Deng (https://github.com/ZijunDeng/pytorch-semantic-segmentation), and Maulik Shah (https://github.com/whusym/Cilia-segmentation-pytorch-tiramisu). 
@@ -94,13 +94,13 @@ Simon Jegou supplies a Github copy of the program, but we found useful Github pa
 In many respects, we followed a number of the standards that worked well in other studies, but out real success came through modifying the images using many different techniques, such as Clahe, Bilateral Filter, Gaussian Blur, and Video Stabilizing. As an illustration, the following image shows the performance of the Tiramisu CNN on training and validation data without image modification:
 
 <p align="center">
-    [[https://github.com/dsp-uga/team-linden-p2/blob/develop/img/accuracy_original_images.png|alt=octocat]]
+    [[https://github.com/abfarahani/Image-segmentation/blob/master/img/accuracy_original_images.png|alt=octocat]]
 </p>
 
 The same Tiramisu CNN process produced generally better results when applied to processed images:
 
 <p align="center">
-    [[https://github.com/dsp-uga/team-linden-p2/blob/develop/img/accuracy_preprocessed_images.png|alt=octocat]]
+    [[https://github.com/abfarahani/Image-segmentation/blob/master/img/accuracy_preprocessed_images.png|alt=octocat]]
 </p>
 
 Those images illustrate how the resulting CNNs produced greater prediction confidence when working with processed images as opposed to the original images, and better IOU results clearly reflected the positive influence of raised confidence. 
@@ -112,29 +112,29 @@ As mentioned earlier, the script FormatImageData.py showed great importance for 
 While working on this project, there was a time when visualizing where things when wrong felt potentially useful. The directory src/perlScripts contains a few Perl scripts that made images using the OS X command "convert" (not sure where else this command is located). The Perl script  genHighlightVideo.pl would take the cell video, the mask png file, and our prediction png file and generate a modified movie showing where our prediction and the mask agreed and where they disagreed. Here's an example where the video on the left was the original while the video on the right highlights the areas where the prediction and mask agreed (pink), exclusive for mask (light blue), and exclusive for prediction (yellow).
 
 <p align="center">
-    [[https://github.com/dsp-uga/team-linden-p2/blob/develop/img/testMovie.gif|alt=octocat]]
-    [[https://github.com/dsp-uga/team-linden-p2/blob/develop/img/highVideo.gif|alt=octocat]]
+    [[https://github.com/abfarahani/Image-segmentation/blob/master/img/testMovie.gif|alt=octocat]]
+    [[https://github.com/abfarahani/Image-segmentation/blob/master/img/highVideo.gif|alt=octocat]]
 </p>
 
 In other cases, mask and prediction had little to no agreement. For such circumstances, we used the Perl script genCutVideo.pl to take the original movie and cut it into two movies: one only including the mask areas and the other without the mask area. Here is an example:
 
 <p align="center">
-    [[https://github.com/dsp-uga/team-linden-p2/blob/develop/img/testMovie2.gif|alt=octocat]]
-    [[https://github.com/dsp-uga/team-linden-p2/blob/develop/img/maskCutMovie.gif|alt=octocat]]
-    [[https://github.com/dsp-uga/team-linden-p2/blob/develop/img/otherCutMovie.gif|alt=octocat]]
+    [[https://github.com/abfarahani/Image-segmentation/blob/master/img/testMovie2.gif|alt=octocat]]
+    [[https://github.com/abfarahani/Image-segmentation/blob/master/img/maskCutMovie.gif|alt=octocat]]
+    [[https://github.com/abfarahani/Image-segmentation/blob/master/img/otherCutMovie.gif]]
 </p>
 
 ## Other Ideas
 
-We also built scripts to derive the first four moments of each pixel over all one hundred frames. While variance did show some occurrence is cilia regions, it was often found in other regions. We also attempted to apply solve regression for the equation <img src="https://latex.codecogs.com/svg.latex?c_1%20sin\(c_2%20x+c_3\)+c_4"> to see if the optimal consistency would reflect regular motion in cilia regions. The results showed variation in and out of cilia region, hinting they might not be very useful. We also noticed that the motion in such areas resembled a pulse more than a wave, suggesting a more complicated equation like <img src="https://latex.codecogs.com/svg.latex?c_0%20sin\(c_1%20x+c_2\)+c_3%20sin\(c_4%20x+c_5\)+c_6%20sin\(c_7%20x+c_8\)+c_9"> might have greater applicability, but time demanded our priorities needed to continue down more promising paths. 
+We also built scripts to derive the first four moments of each pixel overall one hundred frames. While variance did show some occurrence is cilia regions, it was often found in other regions. We also attempted to apply solve regression for the equation <img src="https://latex.codecogs.com/svg.latex?c_1%20sin\(c_2%20x+c_3\)+c_4"> to see if the optimal consistency would reflect regular motion in cilia regions. The results showed variation in and out of cilia region, hinting they might not be very useful. We also noticed that the motion in such areas resembled a pulse more than a wave, suggesting a more complicated equation like <img src="https://latex.codecogs.com/svg.latex?c_0%20sin\(c_1%20x+c_2\)+c_3%20sin\(c_4%20x+c_5\)+c_6%20sin\(c_7%20x+c_8\)+c_9"> might have greater applicability, but time demanded our priorities needed to continue down more promising paths. 
 
 ## Future Work
 
 We found excitement in the notion that image modifications generated noticeable improvements on performance, and we've only begun to look at techniques that reduce the image as a whole base on the likelihood of events of interest. For example, the first two images below show one example cellular video frame along with the mask file signifying where cilia were found:
 
 <p align="center">
-    [[https://github.com/dsp-uga/team-linden-p2/blob/develop/img/4aaac861e9b8f93669df8aa8bec8c0668675c108c6357c66c0b9b872ea6e165a_org.png|alt=octocat]]
-    [[https://github.com/dsp-uga/team-linden-p2/blob/develop/img/4aaac861e9b8f93669df8aa8bec8c0668675c108c6357c66c0b9b872ea6e165a.png|alt=octocat]]
+    [[https://github.com/abfarahani/Image-segmentation/blob/master/img/4aaac861e9b8f93669df8aa8bec8c0668675c108c6357c66c0b9b872ea6e165a_org.png|alt=octocat]]
+    [[https://github.com/abfarahani/Image-segmentation/blob/master/img/4aaac861e9b8f93669df8aa8bec8c0668675c108c6357c66c0b9b872ea6e165a.png|alt=octocat]]
 </p>
 
 The following image shows the results of applying a reduce image technique to the original frame:
