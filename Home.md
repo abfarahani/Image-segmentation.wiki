@@ -26,7 +26,7 @@ setup. We also built scripts that will allow you to get the data we used for the
  Dr. Shannon Quinn provides us with a data directory consisting of the following:
 
  <p align="center">
-  [[https://github.com/abfarahani/Image-segmentation/blob/master/img/quinnDataOrg.png alt=octocat]]
+  [[img/quinnDataOrg.png alt=octocat]]
 </p>
 
  Our Optical Flow software expects users will give it a reference to a data directory that holds the files and subdirectories like the one above. If this is your first time working with our software, we would advise downloading a copy of the data we used to evaluate this model by executing the following command (bear in mind this process takes some time to full
