@@ -1,13 +1,17 @@
 # team-linden-p2 - Project 2 CSCI-8360 : Cilia Segmentation
 ## Team-linden
- ## Member (Ordered by the last name alphabetically)
 
+ ## Member (Ordered by the last name alphabetically)
 * Abolfazl Farahani (a.farahani@uga.edu)
 * Jonathan Myers (submyers@uga.edu)
 * Jiahao Xu (jiahaoxu@uga.edu
+
  ## Synopsis
- We provide approaches for finding cellular cilia from films using Tiramisu Convolutional Neural Networks (CNN) and Optical Flow Threshold techniques. Here we apply those techniques to existing data sets to evaluate their performance and provide tools for others to apply and continue expansion. These endeavors come as the second project in the Spring 2019 University of Georgia CSCI 8360 course Data Science Practicum. 
+
+ We provide approaches for finding cellular cilia from films using Tiramisu Convolutional Neural Networks (CNN) and Optical Flow Threshold techniques. Here we apply those techniques to existing data sets to evaluate their performance and provide tools for others to apply and continue expansion. These endeavors come as the second project in the Spring 2019 University of Georgia CSCI 8360 course Data Science Practicum.
+
  ## Outline
+
  Historians credit Antonie Philips van Leeuwenhoek for the September 1675 discovery of cilia [7]. While this served as a landmark organelle discovery, microscope limitations held back confident analysis for centuries; thereby leaving little incentive for continued research.
 Despite the 20th century's rapid advances in techniques for cellular analysis, decades passed without provocative research discoveries, though functional understanding grew impressively. Advances in the 1990s found cilia provide intraciliary/intraflagellar transport (ITF), an operation by which material may be shared between cells [4]. Soon thereafter,
 researchers discovered many instances where cilia ITF function correlated with genes and cellular function, including the Autosomal Recessive Polycystic Kidney Disease (ARPKD) linking hydromorphic allele with dramatic defects [6]. As cellular data continues rapid
