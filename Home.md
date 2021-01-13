@@ -9,7 +9,7 @@
 
  We provide approaches for finding cellular cilia from films using Tiramisu Convolutional Neural Networks (CNN) and Optical Flow Threshold techniques. Here we apply those techniques to existing data sets to evaluate their performance and provide tools for others to apply and continue expansion. These endeavors come as the second project in the Spring 2019 University of Georgia CSCI 8360 course Data Science Practicum.
 
- ## Outline
+## Outline
 
  Historians credit Antonie Philips van Leeuwenhoek for the September 1675 discovery of cilia [7]. While this served as a landmark organelle discovery, microscope limitations held back confident analysis for centuries; thereby leaving little incentive for continued research.
 Despite the 20th century's rapid advances in techniques for cellular analysis, decades passed without provocative research discoveries, though functional understanding grew impressively. Advances in the 1990s found cilia provide intraciliary/intraflagellar transport (ITF), an operation by which material may be shared between cells [4]. Soon thereafter,
@@ -18,7 +18,9 @@ growth, the opportunities to derive correlation patterns between cilia data and 
  The derivation of patterns by which one could predict potential events, with rational certainty, primarily comes from statistical modeling. The rapid advances in data science techniques have brought about many opportunities to derive cilia's applicability. Crossing the expanding data science technical abilities with advanced cellular understanding have, in part, lead to the challenge of this project: automatically deriving which sections of a video are cilia. With accurate identification of cilia regions, scientists will have more data for integration with other statistical models to broaden the scope of predicting cellular
 function.
  As part of the Spring 2019 University of Georgia CSCI 8360 course, this project's scope is limited to a predefined set of cellular videos along with mask images signifying which areas should be classified as cilia and which should not (please look in the doc directory for a copy of the assignment). To achieve the goals presented in this assignment, that being to accurately predict which regions should be classified as cilia, we implemented Python scripts that use Tiramisu CNN and Optical Flow Threshold techniques. The following sections will discuss data and organization expected by our Python script, how to effectively execute our scripts and utility scripts that may be helpful with further experiments.
- ## Data Organization
+
+## Data Organization
+
  Being our course's second project assignment, it carries expectations regarding data we should expect and data we should generate. In this section, we discuss the intrinsic data structure and format of our software, and how the two methods both expect different
 setup. We also built scripts that will allow you to get the data we used for the project along with another script (FormatImageData.py) that could translate the structure expected by Optical Flow into the structure expected by Tiramisu CNN.
  Dr. Shannon Quinn provides us with a data directory consisting of the following:
