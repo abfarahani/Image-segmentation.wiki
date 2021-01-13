@@ -50,12 +50,14 @@ $python BuildTiramisuData -r ~/cilia/SetOne -v 40 -s 1 -o ~/cilia/tiramisuData
 
  See more details about what the BuildTiramisuData script does in the Utilities section below. At this point, you have two directories with data conforming to formats expected by Tiramisu CNN and Optical Flow, so you're ready for the next section.
 
- ## Methods
+## Methods
 
- ### Optical Flow
+### Optical Flow
 
 This approach focuses on deriving the motion of objects between adjacent frames in a video.
-Start by viewing a pixel at two points in time (i.e. on two frames) and formalize the pixels change with an equation <img src="https://latex.codecogs.com/svg.latex?I"> that compensates for the motion over time:
+Start by viewing a pixel at two points in time (i.e. on two frames) and formalize the pixels change with an equation 
+<img src="https://latex.codecogs.com/svg.latex?I"> 
+that compensates for the motion over time:
 
  <p align="center">
 <img src="https://latex.codecogs.com/svg.latex?I(x,y,t)=I(x+\partial%20x,y+\partial%20y,t
